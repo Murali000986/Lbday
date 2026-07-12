@@ -1488,7 +1488,7 @@ audio {
 		background: #fff;
 		border-radius: 5px;
 		z-index: 1;
-		transition: transform 1.2s ease-in-out 0.5s;
+		transition: transform 1.2s ease-in-out 0.5s, height 1.2s ease-in-out 0.5s;
 		box-shadow: 0 0 10px rgba(0,0,0,0.1);
 		padding: 15px;
 		overflow: hidden;
@@ -1512,7 +1512,8 @@ audio {
 		z-index: 0;
 	}
 	.envelope.open .envelope-letter {
-		transform: translateY(-160px) scale(1.1);
+		transform: translateY(-220px) scale(1.1);
+		height: 320px;
 		z-index: 4;
 	}
     .envelope.open {
