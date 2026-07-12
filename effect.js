@@ -125,7 +125,7 @@ $('document').ready(function(){
 	});	
 
 	$('#cake_fadein').click(function(){
-		$('.cake').fadeIn('slow');
+		$('.cake-container').fadeIn('slow');
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
 			$('#light_candle').fadeIn('slow');
 		});
@@ -134,6 +134,23 @@ $('document').ready(function(){
 	$('#light_candle').click(function(){
 		$('.fuego').fadeIn('slow');
 		$(this).fadeOut('slow').promise().done(function(){
+			$('#cake_cut').fadeIn('slow');
+		});
+	});
+
+	$('#cake_cut').click(function(){
+		$('.cake-container').addClass('cut');
+		$(this).fadeOut('slow').delay(2000).promise().done(function(){
+			$('.cake-container').fadeOut('fast').promise().done(function(){
+				$('.gift-container').fadeIn('slow');
+				$('#open_gift').fadeIn('slow');
+			});
+		});
+	});
+
+	$('#open_gift').click(function(){
+		$('.gift-container').addClass('open');
+		$(this).fadeOut('slow').delay(3000).promise().done(function(){
 			$('#wish_message').fadeIn('slow');
 		});
 	});
@@ -166,7 +183,7 @@ $('document').ready(function(){
 	
 	$('#story').click(function(){
 		$(this).fadeOut('slow');
-		$('.cake').fadeOut('fast').promise().done(function(){
+		$('.gift-container').fadeOut('fast').promise().done(function(){
 			$('.message').fadeIn('slow');
 		});
 		
@@ -178,7 +195,7 @@ $('document').ready(function(){
 			$("p:nth-child("+i+")").fadeIn('slow').delay(1000);
 			if(i==50){
 				$("p:nth-child(49)").fadeOut('slow').promise().done(function () {
-					$('.cake').fadeIn('fast');
+					$('.gift-container').fadeIn('fast');
 				});
 				
 			}
