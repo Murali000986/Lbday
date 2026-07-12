@@ -195,7 +195,7 @@ $('document').ready(function(){
 			$("p:nth-child("+i+")").fadeIn('slow').delay(1000);
 			if(i==50){
 				$("p:nth-child(49)").fadeOut('slow').promise().done(function () {
-					$('.gift-container').fadeIn('fast');
+					$('.envelope-wrapper').fadeIn('fast');
 				});
 				
 			}
@@ -209,6 +209,10 @@ $('document').ready(function(){
 		
 		msgLoop(0);
 		
+	});
+
+	$('#final_envelope').click(function(){
+		$(this).addClass('open');
 	});
 });
 
